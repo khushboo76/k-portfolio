@@ -57,10 +57,15 @@ footer{padding-bottom:2rem;color:var(--dim);font:13px "JetBrains Mono",monospace
 .icon-tbl .icons{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap}
 .icon-tbl img{display:block;width:30px;height:30px;object-fit:contain;transition:transform .15s ease}
 .icon-tbl img:hover{transform:translateY(-2px)}
-@media(prefers-reduced-motion:reduce){.icon-tbl img{transition:none}.icon-tbl img:hover{transform:none}}
+.soc{display:flex;align-items:center;gap:1.1rem;margin:1.8rem 0 0}
+.soc a{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--dim);text-decoration:none;transition:color .15s ease,transform .15s ease}
+.soc a:hover{color:var(--hi);transform:translateY(-2px)}
+.soc svg{width:22px;height:22px;display:block}
+.soc .ico-lc{width:22px;height:22px;display:block;background-color:currentColor;-webkit-mask:url("https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg") center/contain no-repeat;mask:url("https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg") center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.icon-tbl img,.soc a{transition:none}.icon-tbl img:hover,.soc a:hover{transform:none}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .icon-tbl img[alt="Django"]{filter:brightness(2.5) saturate(1.15)}}
 :root[data-theme="dark"] .icon-tbl img[alt="Django"]{filter:brightness(2.5) saturate(1.15)}
-@media print{#bg,#cat,#say,header,footer,.big{display:none}body{background:#fff;color:#000}main{background:none;margin:0;max-width:none}}
+@media print{#bg,#cat,#say,header,footer,.big,.soc{display:none}body{background:#fff;color:#000}main{background:none;margin:0;max-width:none}}
 @media(max-width:760px){#cat{opacity:.2}main{background:color-mix(in srgb,var(--bg) 78%,transparent)}}
 </style>
 </head>
@@ -165,10 +170,18 @@ const TECH=[
 ];
 const iconTable=()=>`<div class="icon-tbl-wrap"><table class="icon-tbl" aria-label="Tech stack icons by category"><thead><tr>${TECH.map(([g])=>`<th scope="col">${g}</th>`).join('')}</tr></thead><tbody><tr>${TECH.map(([,items])=>`<td><div class="icons">${items.map(([p,n])=>`<img src="${DI}${p}.svg" alt="${n}" title="${n}" width="30" height="30" decoding="async">`).join('')}</div></td>`).join('')}</tr></tbody></table></div>`;
 const ext=(u,l)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`;
+const SOC=[
+ ['https://github.com/khushboo76','GitHub','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>'],
+ ['https://linkedin.com/in/khushboo-patil10','LinkedIn','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'],
+ ['mailto:khushboopatil018@gmail.com','Email','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'],
+ ['https://leetcode.com/khushboo15','LeetCode','<span class="ico-lc" aria-hidden="true"></span>']
+];
+const socRow=()=>`<nav class="soc" aria-label="Social links">${SOC.map(([u,l,i])=>`<a href="${u}" aria-label="${l}" title="${l}"${u.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>${i}</a>`).join('')}</nav>`;
 const VIEWS={
  '':()=>`<h1>khushboo patil</h1>
   <p class="lede">Final Year Computer Engineering Student Building Full Stack Applications using Python, FastApi, React, SQL Databases, integrating NLP, LLM Features.</p>
-  <div class="big"><a href="#projects">projects</a><a href="#skills">skills</a><a href="#resume">resume</a><a href="#contact">contact</a></div>`,
+  <div class="big"><a href="#projects">projects</a><a href="#skills">skills</a><a href="#resume">resume</a><a href="#contact">contact</a></div>
+  ${socRow()}`,
  projects:()=>`<h1>projects</h1>
   <ul class="work">${PJ.map(p=>`<li><a class="nm" href="#${p.id}">${p.name}</a><p>${p.line}</p><p class="lk">${p.link}</p>
    <figure class="shot"><a href="#${p.id}"><img src="${p.img}" alt="${p.alt}"></a></figure>
