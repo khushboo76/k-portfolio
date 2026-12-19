@@ -69,7 +69,7 @@ footer{padding-bottom:2rem;color:var(--dim);font:13px "JetBrains Mono",monospace
 <pre id="cat" aria-hidden="true"></pre><div id="say" aria-hidden="true">prrr</div>
 <header id="nav"></header>
 <main id="v"><noscript><p>This page needs JavaScript. Projects: <a href="https://skill-sentinel.onrender.com">Skill Sentinel</a>, <a href="https://contentforge-kboc.onrender.com">ContentForge</a>, <a href="https://biased-news-detector.streamlit.app">Biased News Detector</a>. Code: <a href="https://github.com/khushboo76">github.com/khushboo76</a>.</p></noscript></main>
-<footer>Built by hand in one file. Hover to wake the cat, click to pet it.</footer>
+<footer>Hover to wake the cat, click to pet it.</footer>
 <script>
 //CAT-START
 const ctr=(s,w)=>{const l=Math.floor((w-s.length)/2);return' '.repeat(l)+s+' '.repeat(w-s.length-l)};
@@ -167,7 +167,7 @@ const iconTable=()=>`<div class="icon-tbl-wrap"><table class="icon-tbl" aria-lab
 const ext=(u,l)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`;
 const VIEWS={
  '':()=>`<h1>khushboo patil</h1>
-  <p class="lede">I build full-stack apps with FastAPI and React: sign-in, third-party APIs, and the plumbing in between. Final-year computer engineering student in Jalgaon, India.</p>
+  <p class="lede">Final Year Computer Engineering Student Building Full Stack Applications using Python, FastApi, React, SQL Databases, integrating NLP, LLM Features.</p>
   <div class="big"><a href="#projects">projects</a><a href="#skills">skills</a><a href="#resume">resume</a><a href="#contact">contact</a></div>`,
  projects:()=>`<h1>projects</h1>
   <ul class="work">${PJ.map(p=>`<li><a class="nm" href="#${p.id}">${p.name}</a><p>${p.line}</p><p class="lk">${p.link}</p>
@@ -190,7 +190,6 @@ const VIEWS={
   <h3>Dr. Ulhas Patil CBSE School, Savda</h3><p class="meta">10th grade, CBSE Board, 2014 to 2021. 81%.</p>
   <h2>soft skills</h2><p>Presentation, teamwork, leadership, time management, adaptability, attention to detail.</p></div>`,
  contact:()=>`<h1>contact</h1>
-  <p class="lede">Email is the fastest way to reach me. I’m in Jalgaon, India.</p>
   <div class="big">${ext('mailto:khushboopatil018@gmail.com','khushboopatil018@gmail.com')}${ext(G,'github.com/khushboo76')}${ext('https://linkedin.com/in/khushboo-patil10','linkedin.com/in/khushboo-patil10')}<a href="Khushboo_Patil_Resume.pdf" download="Khushboo_Patil_Resume.pdf">resume (PDF)</a></div>
   <p class="note">The code for everything on the projects page is on GitHub.</p>`
 };
