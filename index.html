@@ -272,7 +272,7 @@ function paintCat(){
         catCtx.fillStyle='rgba(20,20,22,.96)';
         catCtx.fillRect(c*cellW,cyPx-rowH*.5,wFill,rowH+.4);
         if(!feat&&shade>.08){
-          const lh=clp(Math.pow(shade,1.15)*rowH*.42,.35,rowH*.42);
+          const lh=clp(Math.pow(shade,1.15)*rowH*.64,.35,rowH*.64);
           catCtx.fillStyle=`rgba(${fgRaw},${clp(.32+shade*.64,.32,.96)})`;
           catCtx.fillRect(c*cellW,cyPx-lh*.5,wFill,lh);
         }
@@ -291,7 +291,7 @@ if(!calm){
     const dt=lastCat?Math.min((n-lastCat)/1000,.08):.042;lastCat=n;
     st.t+=dt;st.tailPhase+=dt*(st.happy?6.2:2.6);
     const tYaw=st.lookX*.42+.06+Math.sin(st.t*.72)*.08;
-    const tPitch=-st.lookY*.24-.02+Math.cos(st.t*.55)*.04;
+    const tPitch=st.lookY*.24-.02+Math.cos(st.t*.55)*.04;
     const tRoll=-st.lookX*.14+Math.sin(st.t*.95)*.045+(st.happy?Math.sin(st.t*7)*.06:0);
     st.headYaw+=(tYaw-st.headYaw)*Math.min(1,dt*4.5);
     st.headPitch+=(tPitch-st.headPitch)*Math.min(1,dt*4.5);
