@@ -66,7 +66,12 @@ footer{padding-bottom:2rem;color:var(--dim);font:13px "JetBrains Mono",monospace
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .icon-tbl img[alt="Django"]{filter:brightness(2.5) saturate(1.15)}}
 :root[data-theme="dark"] .icon-tbl img[alt="Django"]{filter:brightness(2.5) saturate(1.15)}
 @media print{#bg,#cat,#say,header,footer,.big,.soc{display:none}body{background:#fff;color:#000}main{background:none;margin:0;max-width:none}}
-@media(max-width:760px){#cat{opacity:.38;width:min(76vw,330px)}main{background:color-mix(in srgb,var(--bg) 78%,transparent)}}
+@media(max-width:760px){
+  header{gap:.8rem;padding-top:1rem;font-size:12px}
+  main{padding-top:2.5rem;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+  .lede{font-size:1.12rem}
+  #cat{z-index:2;right:0;bottom:2.5rem;opacity:.62;width:min(72vw,330px)}
+}
 </style>
 </head>
 <body>
